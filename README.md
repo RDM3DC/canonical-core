@@ -177,6 +177,8 @@ examples/accg_adaptive_complexity_solver.py
 
 ## Core Symbols
 
+See the [Adaptive Mathematics Symbol Registry v1.0](docs/adaptive-symbol-registry-v1.md) for the proposed geometric notation extension and its executable reference operators.
+
 | Symbol | Meaning |
 |---|---|
 | `G` | Adaptive conductance / transport capacity |
