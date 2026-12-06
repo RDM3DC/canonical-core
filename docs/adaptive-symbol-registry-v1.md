@@ -104,6 +104,24 @@ Retain the historical ⧉ prefix notation, CM and CMA. PR-Root may be represente
 
 ## 6. Status and verification
 
-These are proposed notation choices and exact elementary identities under their stated assumptions. They organize the existing research rather than establish new constants or physical laws. The scalar/Gram decomposition, transported arithmetic, chain rule and kernel identities can be checked directly from the definitions. No new code, Lean proof, experimental result, or TopEquations award is claimed by this document.
+These are proposed notation choices and exact elementary identities under their stated assumptions. They organize the existing research rather than establish new constants or physical laws. The scalar/Gram decomposition, transported arithmetic, chain rule and kernel identities can be checked directly from the definitions. No new Lean proof, experimental result, or TopEquations award is claimed by this document. A bounded executable reference implementation is provided below.
 
 Related public foundations: Canonical Core papers 02–04 and 10–12 (links above), and [Adaptive-PI](https://github.com/RDM3DC/Adaptive-PI). Future work should add versioned computational tests and cross-reference the research packages after their source and license provenance has been checked. Existing canonical papers and historical notation are intentionally unchanged.
+
+## 7. Executable reference operators
+
+- [Implementation](../code/adaptive_symbols.py)
+- [Regression tests](../code/test_adaptive_symbols.py)
+
+Run from the repository root:
+
+```bash
+python -m pip install numpy scipy
+python -m unittest discover -s code -p test_adaptive_symbols.py -v
+```
+
+The new reference module implements matrix Adaptive Pi, its normalized Gram matrix, positive-definite scale/shape separation, bounded geometric volume inversion, scalar algebra and transfer, coordinate differentiation, numerical blind-space extraction and the ordinary complex root with a supplied lifted phase.
+
+Local validation: all 14 unittest methods passed. Coverage includes dimensions 2–16 in flat geometry, constant-curvature surfaces, rejected singular matrices and out-of-domain spherical operations, normalized-coordinate composition, and winding parity. The committed Python blobs were compared against the local tested files.
+
+This is a research API, not a general tensor PDE solver. The generic volume callback must be monotone on its declared interval; the implementation does not prove monotonicity. Floating-point inversion becomes ill-conditioned near saturation; extreme numerical ranges are not certified. Shape decomposition uses positive-definite matrices in an orthonormal reference basis. Blind-space rank depends on the selected tolerance. The phase-root function consumes an already lifted phase, not a phase-unwrapping algorithm or a dynamic-period model. Historical phase-period fields, flat weighted measures and CM/CMA storage remain in their existing research branches.
