@@ -1,4 +1,4 @@
-# Adaptive Mathematics Symbol Registry v1.0
+# Adaptive Mathematics Symbol Registry v1.1 (draft)
 
 Status: proposed notation extension (research draft), 2026-12-05.
 Attribution: RDM3DC / Adaptive Mathematics research.
@@ -18,6 +18,12 @@ This document supplements [Canonical Notation Rules](notation.md), [Adaptive Pi 
 | Bₐ | `\mathbf B_a` | B_a | Normalized angular Gram matrix ΠₐᵀΠₐ/π²; positive definite where J is invertible | 1 |
 | ρₐ | `\rho_a` | rho_a | Positive geometric scale, (det Bₐ)^(1/(2m)), m transverse dimensions | 1 |
 | Σₐ | `\boldsymbol{\Sigma}_a` | Sigma_a | Adaptive Shape Tensor, Bₐ/ρₐ², determinant one | 1 |
+| Oₐ | \(\mathbf O_a\) | orientation | Adaptive Orientation Tensor, orthogonal right-polar factor | 1 |
+| Pₐ | \(P_a\) | geometric_parity | sign(det Πₐ) in oriented transverse frames | 1 |
+| Hₐ | \(H_a\) | expansion_rate | normalized matrix expansion rate d log ρₐ/ds | inverse parameter |
+| Sₐ | \(\mathbf S_a\) | shear_rate | symmetric trace-free normalized deformation rate | inverse parameter |
+| Cₐ (calligraphic) | \(\mathcal C_a\) | memory_cost | minimum serialized byte cost on a declared partition tree | bytes |
+| Uₐ (calligraphic) | \(\mathcal U_a\) | memory_uncertainty | cubic Hermite interpolation error bound with certified derivative bound | units of interpolated quantity |
 | R_g^(n)(V) | `\mathcal R_g^{(n)}(V)` | geometric_root | Radius obtained by inverting intrinsic n-ball volume; center and inverse interval required | length |
 | F_g(r) | `F_g(r)` | volume_coordinate | Dimensionless volume-equivalent radius, (V_g(r)/ω_n)^(1/n)/L | 1 |
 | ⊕_g | `\oplus_g` | adaptive_add | Transported addition through F_g, where result exists | length |
@@ -125,3 +131,35 @@ The new reference module implements matrix Adaptive Pi, its normalized Gram matr
 Local validation: all 14 unittest methods passed. Coverage includes dimensions 2–16 in flat geometry, constant-curvature surfaces, rejected singular matrices and out-of-domain spherical operations, normalized-coordinate composition, and winding parity. The committed Python blobs were compared against the local tested files.
 
 This is a research API, not a general tensor PDE solver. The generic volume callback must be monotone on its declared interval; the implementation does not prove monotonicity. Floating-point inversion becomes ill-conditioned near saturation; extreme numerical ranges are not certified. Shape decomposition uses positive-definite matrices in an orthonormal reference basis. Blind-space rank depends on the selected tolerance. The phase-root function consumes an already lifted phase, not a phase-unwrapping algorithm or a dynamic-period model. Historical phase-period fields, flat weighted measures and CM/CMA storage remain in their existing research branches.
+
+## 8. Orientation, deformation rates and Curve Memory (v1.1 research extension)
+
+The recovered Adaptive Orientation Tensor completes the right polar decomposition in parallel orthonormal transverse frames:
+
+$$ A=\boldsymbol{\Pi}_a/\pi=\rho_a\mathbf O_a\sqrt{\boldsymbol{\Sigma}_a},\quad \mathbf O_a^T\mathbf O_a=I,\quad P_a=\det\mathbf O_a\in\{-1,1\}. $$
+
+For invertible A, the positive definite square root is unique. O transforms with both input and output frames; parity assumes consistent oriented frames. At caustics the invertible decomposition/rates are undefined. Endpoint parity is not phase winding or a count of caustics.
+
+Let L=A' A^{-1} in parallel frames, with derivative in the declared parameter s. Define
+
+$$ H_a=\operatorname{tr}(L)/m=(\log\rho_a)',\qquad \mathbf S_a=(L+L^T)/2-H_a I. $$
+
+The skew rate is (L-L^T)/2. These are rates of normalized Pi, not raw Jacobi expansion (for J=sA, the raw mean expansion adds 1/s). They are standard polar/velocity-gradient identities, not new physical laws.
+
+The recovered Curve Memory cost uses calligraphic C to distinguish it from the canonical conservation variable. For an interval I and tolerance epsilon:
+
+$$ \mathcal C_a(I,\epsilon)=\min\{B(I,\epsilon),\ \mathcal C_a(I_L,\epsilon)+\mathcal C_a(I_R,\epsilon)+b_{\rm split}\}. $$
+
+Here B must be the actual serialized leaf byte count of a feasible encoding, or infinity if infeasible. The historical recurrence is recovered when split overhead is zero or already charged. The reference minimizes over a fixed midpoint tree, not arbitrary partitions or codecs. All headers/dictionaries/metadata must be accounted for in any end-to-end comparison. It does not itself implement a compressor.
+
+For cubic Hermite interpolation with exact endpoint values and first derivatives, interval width h, and a valid uniform bound M4 on the fourth derivative norm,
+
+$$ \mathcal U_a(I)=M_4h^4/384. $$
+
+Halving h with the same M4 reduces this bound by 16. It is a deterministic interpolation bound, not a probability or an empirical estimator. Floating-point evaluation is not a certified outward-rounded enclosure; endpoint errors, quantization, derivative estimation and rounding require separate accounting.
+
+Reference: [operators](../code/adaptive_symbol_extension.py), [tests](../code/test_adaptive_symbol_extension.py).
+
+Run: python -m unittest discover -s code -p test_adaptive_symbol_extension.py -v
+
+These names recover prior research notation and extend the proposed registry. The earlier definitions and APIs remain intact. No production CAD, optical or compressor integration is implied.
