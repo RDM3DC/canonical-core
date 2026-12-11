@@ -125,3 +125,7 @@ The new reference module implements matrix Adaptive Pi, its normalized Gram matr
 Local validation: all 14 unittest methods passed. Coverage includes dimensions 2–16 in flat geometry, constant-curvature surfaces, rejected singular matrices and out-of-domain spherical operations, normalized-coordinate composition, and winding parity. The committed Python blobs were compared against the local tested files.
 
 This is a research API, not a general tensor PDE solver. The generic volume callback must be monotone on its declared interval; the implementation does not prove monotonicity. Floating-point inversion becomes ill-conditioned near saturation; extreme numerical ranges are not certified. Shape decomposition uses positive-definite matrices in an orthonormal reference basis. Blind-space rank depends on the selected tolerance. The phase-root function consumes an already lifted phase, not a phase-unwrapping algorithm or a dynamic-period model. Historical phase-period fields, flat weighted measures and CM/CMA storage remain in their existing research branches.
+
+## Related research notation (2026-12-11)
+
+[AMG symbol extension v1.0](amg-symbol-registry-v1.md) records qualified relative-metric, observation, refinement, rollback and admission notation with AMG01–06 evidence. Existing definitions remain unchanged.
